@@ -1,0 +1,52 @@
+/* Design tokens: ink, pearl and silver. */
+:root {
+  color-scheme: light;
+  --bg: #f4f5f6; --ink: #121315; --muted: #62666d; --line: rgba(20, 22, 26, .09);
+  --glass: rgba(255, 255, 255, .62); --solid: #fff; --blob: #c5cad1; --accent: #141518; --on-accent: #fff;
+  --shadow: 0 1px 2px rgba(15, 18, 25, .04), 0 8px 24px rgba(15, 18, 25, .07);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Inter, Roboto, sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e0f11; --ink: #eceef0; --muted: #989da5; --line: rgba(255, 255, 255, .09);
+  --glass: rgba(34, 36, 41, .58); --solid: #1c1e22; --blob: #4a5059; --accent: #eceef0; --on-accent: #121315;
+  --shadow: 0 8px 24px rgba(0, 0, 0, .35);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #0e0f11; --ink: #eceef0; --muted: #989da5; --line: rgba(255, 255, 255, .09);
+    --glass: rgba(34, 36, 41, .58); --solid: #1c1e22; --blob: #4a5059; --accent: #eceef0; --on-accent: #121315;
+    --shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-size: 13px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Liquid background: two slow morphing drops (transform only, so it stays cheap). */
+.water { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+.water i { position: absolute; width: 300px; height: 300px; background: var(--blob); opacity: .45; filter: blur(46px);
+  border-radius: 42% 58% 63% 37% / 45% 44% 56% 55%; animation: drift 18s ease-in-out infinite alternate; }
+.water i:first-child { top: -150px; right: -100px; }
+.water i:last-child { bottom: -170px; left: -120px; animation-duration: 23s; animation-delay: -7s; }
+@keyframes drift { to { transform: translate(-40px, 36px) rotate(70deg) scale(1.14); } }
+
+.btn { position: relative; overflow: hidden; border-radius: 999px; padding: 7px 15px; font-weight: 600; white-space: nowrap;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), background-color .2s; }
+.btn:not(:disabled):hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.btn:not(:disabled):active { transform: scale(.97); }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn.ghost { border: 1px solid var(--line); background: var(--glass); }
+.ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: .22; pointer-events: none;
+  transform: scale(0); animation: ripple .6s var(--ease) forwards; }
+@keyframes ripple { to { transform: scale(2.6); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AquaFlow Settings</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="water" aria-hidden="true"><i></i><i></i></div>
+  <main>
+    <header>
+      <img src="../assets/icons/icon128.png" alt="" width="44" height="44">
+      <div><h1>AquaFlow</h1><p>Settings</p></div>
+    </header>
+    <p id="status" role="status"></p>
+
+    <section>
+      <h2>Downloads</h2>
+      <label class="row"><span>Folder<small>Created inside Chrome's Downloads folder. Extensions cannot save elsewhere.</small></span>
+        <input id="folder" type="text" maxlength="60" placeholder="Downloads (no subfolder)"></label>
+      <label class="row"><span>Organise by type<small>Separate Video, Audio and Images folders.</small></span>
+        <input id="organize" type="checkbox"></label>
+      <label class="row"><span>Ask where to save<small>Choose any location for single downloads. Bulk downloads use the folder above.</small></span>
+        <input id="askWhere" type="checkbox"></label>
+    </section>
+
+    <section>
+      <h2>Preferences</h2>
+      <label class="row"><span>Preferred video format<small>Selected first when a site offers a choice.</small></span>
+        <select id="videoFormat"><option value="any">Best available</option><option value="mp4">MP4</option><option value="webm">WebM</option></select></label>
+      <label class="row"><span>Preferred audio format<small>Files are never converted.</small></span>
+        <select id="audioFormat"><option value="any">Best available</option><option value="mp3">MP3</option><option value="wav">WAV</option><option value="ogg">OGG</option><option value="m4a">M4A</option></select></label>
+      <label class="row"><span>Theme</span>
+        <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <label class="row"><span>Download notifications<small>Chrome will ask for permission.</small></span>
+        <input id="notifications" type="checkbox"></label>
+    </section>
+
+    <section>
+      <h2>History and access</h2>
+      <div class="row"><span>Download history<small>Removes the list only. Your files stay.</small></span>
+        <button id="clearHistory" class="btn ghost">Clear history</button></div>
+      <div class="row"><span>Site access<small id="siteCount"></small></span>
+        <button id="revoke" class="btn ghost">Remove all</button></div>
+    </section>
+
+    <section>
+      <h2>Privacy</h2>
+      <p>AquaFlow has no accounts, analytics, ads or servers. Settings and history stay in this browser. Nothing about your browsing is sent to the developer or to any AI service.</p>
+      <p>When you use it, your browser contacts the websites that host the media, to show previews, read file sizes and download. A pasted page link is fetched without your cookies.</p>
+      <h3>Why each permission is needed</h3>
+      <ul>
+        <li><b>activeTab and scripting</b>: read media on the current tab, only after you open AquaFlow and press Detect.</li>
+        <li><b>downloads</b>: save files, show progress, cancel and retry.</li>
+        <li><b>storage</b>: keep settings and history on this device.</li>
+        <li><b>Site access (optional)</b>: read a page whose link you paste, one site at a time.</li>
+        <li><b>notifications (optional)</b>: tell you when a download ends.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>About AquaFlow</h2>
+      <p>Version <span id="version"></span>. A calm, lightweight saver for media you are permitted to download.</p>
+      <p>Only save content you own, that is licensed for reuse, or that you have permission to keep. AquaFlow does not bypass DRM, paywalls or logins, does not assemble streams, and is disabled on services that forbid downloading, including YouTube.</p>
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

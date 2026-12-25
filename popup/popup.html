@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AquaFlow</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="water" aria-hidden="true"><i></i><i></i></div>
+
+  <header>
+    <img src="../assets/icons/icon48.png" alt="" width="28" height="28">
+    <h1>AquaFlow</h1>
+    <button id="openSettings" class="btn ghost icon" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+    </button>
+  </header>
+
+  <main id="home" class="view">
+    <form id="detectForm" novalidate>
+      <input id="urlInput" type="text" inputmode="url" spellcheck="false" autocomplete="off"
+             placeholder="Paste a link (optional)" aria-label="Page or media URL">
+      <button id="detectButton" class="btn primary" type="submit">Detect Media</button>
+    </form>
+
+    <div class="tabs" role="tablist">
+      <span class="pill" aria-hidden="true"></span>
+      <button role="tab" data-tab="video" aria-selected="true">Video <b></b></button>
+      <button role="tab" data-tab="audio" aria-selected="false">Audio <b></b></button>
+      <button role="tab" data-tab="image" aria-selected="false">Images <b></b></button>
+    </div>
+
+    <div id="selectionBar" hidden>
+      <label><input type="checkbox" id="selectAll"> Select all</label>
+      <button id="downloadSelected" class="btn primary" disabled>Download selected</button>
+    </div>
+
+    <p id="message" role="status" hidden></p>
+    <div id="loading" hidden><div class="drop" aria-hidden="true"></div><p>Looking for media…</p></div>
+    <div id="results" class="scroll"></div>
+  </main>
+
+  <main id="downloads" class="view" hidden>
+    <div class="bar">
+      <h2>Downloads</h2>
+      <button id="clearHistory" class="btn ghost">Clear history</button>
+    </div>
+    <p id="downloadMessage" class="note" role="status" hidden></p>
+    <div id="downloadList" class="scroll"></div>
+  </main>
+
+  <nav>
+    <button data-view="home" aria-current="page">
+      <svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg>Home
+    </button>
+    <button data-view="downloads">
+      <svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5l5 5 5-5M5 20h14"/></svg>Downloads<i id="badge" hidden></i>
+    </button>
+    <button data-view="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1m0-12.8l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Settings
+    </button>
+  </nav>
+
+  <script src="../content/content.js"></script>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
